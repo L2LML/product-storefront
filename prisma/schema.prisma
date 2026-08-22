@@ -1,0 +1,77 @@
+// Product storefront — MVP schema
+// Scope: Homepage, Search/Browse, Product Detail, Checkout, Account
+// (Registry, admin dashboards, etc. are later phases — see the Brand Onboarding Map.)
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  products Product[]
+}
+
+model Product {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  name          String
+  description   String
+  priceCents    Int
+  imageUrl      String
+  stock         Int         @default(0)
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id])
+  orderItems    OrderItem[]
+  createdAt     DateTime    @default(now())
+}
+
+model Account {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  accountId             String?
+  account               Account?    @relation(fields: [accountId], references: [id])
+  guestEmail            String?
+  status                OrderStatus @default(PENDING)
+  totalCents            Int
+  stripePaymentIntentId String?     @unique
+  shippingName          String
+  shippingAddress1      String
+  shippingCity          String
+  shippingState         String
+  shippingZip           String
+  shippingCountry       String      @default("US")
+  items                 OrderItem[]
+  createdAt             DateTime    @default(now())
+}
+
+model OrderItem {
+  id         String  @id @default(cuid())
+  orderId    String
+  order      Order   @relation(fields: [orderId], references: [id])
+  productId  String
+  product    Product @relation(fields: [productId], references: [id])
+  quantity   Int
+  priceCents Int // price at time of purchase, not a live join to Product.priceCents
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  SHIPPED
+}
