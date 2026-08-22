@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { formatPrice } from "@/lib/format";
+import { isLowStock } from "@/lib/stock";
 
 export type ProductCardData = {
   slug: string;
@@ -27,6 +28,11 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         {product.stock <= 0 && (
           <span className="absolute left-2 top-2 rounded bg-stone-900/85 px-2 py-1 text-xs font-medium text-stone-50">
             Notify me
+          </span>
+        )}
+        {isLowStock(product.stock) && (
+          <span className="absolute left-2 top-2 rounded bg-amber-800/90 px-2 py-1 text-xs font-medium text-amber-50">
+            Only {product.stock} left
           </span>
         )}
       </div>

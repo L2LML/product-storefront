@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/lib/cart-store";
+import { isLowStock } from "@/lib/stock";
 
 export function AddToCartForm({
   productId,
@@ -39,39 +40,48 @@ export function AddToCartForm({
   }
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-3">
-      <label className="flex items-center gap-2 text-sm text-stone-700">
-        Qty
-        <input
-          type="number"
-          min={1}
-          max={stock}
-          value={quantity}
-          onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-          className="w-16 rounded border border-stone-300 px-2 py-1 text-sm"
-        />
-      </label>
-      <button
-        type="button"
-        onClick={() => {
-          addItem({ productId, slug, name, priceCents, imageUrl }, quantity);
-          setAdded(true);
-          setTimeout(() => setAdded(false), 1500);
-        }}
-        className="rounded bg-stone-900 px-6 py-3 text-sm font-medium text-stone-50 hover:bg-stone-800"
-      >
-        {added ? "Added ✓" : "Add to Cart"}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          addItem({ productId, slug, name, priceCents, imageUrl }, quantity);
-          router.push("/cart");
-        }}
-        className="rounded border border-stone-300 bg-white px-6 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50"
-      >
-        Buy now
-      </button>
+    <div className="mt-6">
+      {isLowStock(stock) && (
+        <p className="mb-2 text-sm font-medium text-amber-700">
+          Only {stock} left in stock
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-2 text-sm text-stone-700">
+          Qty
+          <input
+            type="number"
+            min={1}
+            max={stock}
+            value={quantity}
+            onChange={(e) =>
+              setQuantity(Math.min(stock, Math.max(1, Number(e.target.value))))
+            }
+            className="w-16 rounded border border-stone-300 px-2 py-1 text-sm"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={() => {
+            addItem({ productId, slug, name, priceCents, imageUrl }, quantity);
+            setAdded(true);
+            setTimeout(() => setAdded(false), 1500);
+          }}
+          className="rounded bg-stone-900 px-6 py-3 text-sm font-medium text-stone-50 hover:bg-stone-800"
+        >
+          {added ? "Added ✓" : "Add to Cart"}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            addItem({ productId, slug, name, priceCents, imageUrl }, quantity);
+            router.push("/cart");
+          }}
+          className="rounded border border-stone-300 bg-white px-6 py-3 text-sm font-medium text-stone-800 hover:bg-stone-50"
+        >
+          Buy now
+        </button>
+      </div>
     </div>
   );
 }
