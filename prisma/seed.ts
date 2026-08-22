@@ -7,7 +7,7 @@ async function main() {
   await prisma.order.deleteMany();
   await prisma.product.deleteMany();
   await prisma.category.deleteMany();
-  await prisma.account.deleteMany();
+  await prisma.user.deleteMany();
 
   const categories = await Promise.all([
     prisma.category.create({ data: { slug: "outerwear", name: "Outerwear" } }),

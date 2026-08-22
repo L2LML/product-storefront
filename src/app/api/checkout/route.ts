@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { stripe } from "@/lib/stripe";
+import { auth } from "@/auth";
 
 type CheckoutRequestItem = { productId: string; quantity: number };
 
 export async function POST(req: NextRequest) {
+  const session = await auth();
   const body = await req.json();
   const { items, shipping, email } = body as {
     items: CheckoutRequestItem[];
@@ -57,6 +59,7 @@ export async function POST(req: NextRequest) {
 
   const order = await prisma.order.create({
     data: {
+      userId: session?.user?.id ?? null,
       guestEmail: email,
       status: "PENDING",
       totalCents,

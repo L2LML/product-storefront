@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { useCartStore } from "@/lib/cart-store";
 import { StripePaymentForm } from "@/components/stripe-payment-form";
 import { OrderSummary } from "@/components/order-summary";
 
 export default function CheckoutPage() {
   const { items, totalCents } = useCartStore();
+  const { data: session } = useSession();
   const [mounted, setMounted] = useState(false);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration guard, no cascading render
   useEffect(() => setMounted(true), []);
@@ -15,6 +17,14 @@ export default function CheckoutPage() {
   const [step, setStep] = useState<"shipping" | "payment">("shipping");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+
+  // Prefill from the signed-in session — guests just leave this blank and type.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing async session data into local form state once, not a render loop
+    if (session?.user?.email && !email) setEmail(session.user.email);
+    if (session?.user?.name && !name) setName(session.user.name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only react to the session arriving, not to the user editing the fields afterward
+  }, [session]);
   const [address1, setAddress1] = useState("");
   const [city, setCity] = useState("");
   const [state, setState] = useState("");

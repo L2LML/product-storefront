@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useSession, signOut } from "next-auth/react";
 import { useCartStore } from "@/lib/cart-store";
 
 export function SiteHeader() {
   const totalQuantity = useCartStore((s) => s.totalQuantity());
+  const { data: session, status } = useSession();
   // Avoid hydration mismatch: the persisted cart count only exists client-side.
   const [mounted, setMounted] = useState(false);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration guard, no cascading render
@@ -21,9 +23,26 @@ export function SiteHeader() {
           <Link href="/search" className="hover:text-stone-950">
             Shop
           </Link>
-          <Link href="/account" className="hover:text-stone-950">
-            Account
-          </Link>
+
+          {mounted && status === "authenticated" ? (
+            <div className="flex items-center gap-4">
+              <Link href="/account" className="hover:text-stone-950">
+                {session.user?.name || session.user?.email}
+              </Link>
+              <button
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/" })}
+                className="text-stone-500 hover:text-stone-900"
+              >
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <Link href="/sign-in" className="hover:text-stone-950">
+              Sign in
+            </Link>
+          )}
+
           <Link href="/cart" className="relative hover:text-stone-950">
             Cart
             {mounted && totalQuantity > 0 && (
