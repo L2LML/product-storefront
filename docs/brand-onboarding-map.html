@@ -1,0 +1,1432 @@
+<title>Brand Onboarding Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#e7e0cd;
+    --surface:#f7f3e8;
+    --surface-2:#efe8d6;
+    --ink:#2a2820;
+    --ink-muted:#6b6552;
+    --rule:#c9bea0;
+    --accent:#7a3324;
+    --accent-ink:#fbf3e7;
+    --pine:#3e5a46;
+    --pine-ink:#f3f6f1;
+    --warn:#8a4f19;
+    --warn-bg:#f0dfbc;
+    --tag-bg:#efe3c8;
+    --shadow: 0 1px 0 var(--rule);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1c15;
+      --surface:#232419;
+      --surface-2:#2b2c1e;
+      --ink:#eae3cf;
+      --ink-muted:#a69c7e;
+      --rule:#3a3b2b;
+      --accent:#d9906f;
+      --accent-ink:#241109;
+      --pine:#8fb596;
+      --pine-ink:#0f1a11;
+      --warn:#e0ac6a;
+      --warn-bg:#332a17;
+      --tag-bg:#2f3020;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1b1c15;
+    --surface:#232419;
+    --surface-2:#2b2c1e;
+    --ink:#eae3cf;
+    --ink-muted:#a69c7e;
+    --rule:#3a3b2b;
+    --accent:#d9906f;
+    --accent-ink:#241109;
+    --pine:#8fb596;
+    --pine-ink:#0f1a11;
+    --warn:#e0ac6a;
+    --warn-bg:#332a17;
+    --tag-bg:#2f3020;
+  }
+
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans", -apple-system, "Segoe UI", sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  .page{ max-width:920px; margin:0 auto; padding:4rem 1.5rem 6rem; }
+
+  h1,h2,h3{ font-family:"Fraunces", Georgia, serif; text-wrap:balance; letter-spacing:-0.01em; color:var(--ink); margin:0; }
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+  }
+  a{ color:var(--accent); }
+
+  /* ---- masthead ---- */
+  .masthead{ border-bottom:2px solid var(--ink); padding-bottom:2rem; margin-bottom:3.5rem; }
+  .masthead .eyebrow{ margin-bottom:0.9rem; }
+  .masthead h1{ font-size:clamp(2.4rem, 6vw, 3.6rem); font-weight:900; font-variation-settings:"opsz" 100; }
+  .masthead p{ max-width:56ch; color:var(--ink-muted); font-size:1.05rem; margin-top:1rem; }
+  .masthead .tag-row{ display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1.5rem; }
+  .tag{ font-family:"IBM Plex Mono", monospace; font-size:0.72rem; letter-spacing:0.04em; background:var(--tag-bg); color:var(--ink-muted); padding:0.3rem 0.6rem; border-radius:3px; border:1px solid var(--rule); }
+
+  section{ margin-bottom:4rem; }
+  .sec-head{ display:flex; align-items:baseline; gap:0.9rem; margin-bottom:0.4rem; }
+  .sec-num{ font-family:"IBM Plex Mono", monospace; font-size:0.85rem; color:var(--accent); }
+  .sec-head h2{ font-size:1.6rem; font-weight:600; }
+  .sec-dek{ color:var(--ink-muted); max-width:62ch; margin:0.6rem 0 1.6rem; }
+
+  /* ---- pipeline map ---- */
+  .pipeline-scroll{ overflow-x:auto; padding-bottom:0.5rem; margin:0 -0.25rem; }
+  .pipeline{ display:flex; gap:0; min-width:max-content; padding:0.25rem; }
+  .stage{
+    width:198px; flex:0 0 auto; background:var(--surface); border:1px solid var(--rule);
+    border-radius:6px; padding:1rem 1.1rem 1.2rem; position:relative;
+  }
+  .stage + .stage{ margin-left:2.1rem; }
+  .stage + .stage::before{
+    content:"";
+    position:absolute; left:-2.1rem; top:50%; width:2.1rem; height:1px; background:var(--rule);
+  }
+  .stage + .stage::after{
+    content:"→"; position:absolute; left:-1.55rem; top:50%; transform:translateY(-58%);
+    color:var(--ink-muted); font-size:0.85rem;
+  }
+  .stage .stage-no{ font-family:"IBM Plex Mono", monospace; font-size:0.7rem; color:var(--accent); }
+  .stage h3{ font-size:1.02rem; font-weight:600; margin-top:0.35rem; }
+  .stage p{ font-size:0.85rem; color:var(--ink-muted); margin:0.5rem 0 0; }
+
+  /* ---- spec sheets ---- */
+  .spec-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); border-radius:6px; overflow:hidden; }
+  .spec-cell{ background:var(--surface); padding:1.1rem 1.2rem; }
+  .spec-cell .label{ font-family:"IBM Plex Mono", monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-muted); }
+  .spec-cell .value{ margin-top:0.45rem; font-size:0.95rem; }
+  .spec-cell .value .mono{ font-size:0.87rem; }
+
+  /* ---- ledger table ---- */
+  .ledger{ width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .ledger-wrap{ overflow-x:auto; border:1px solid var(--rule); border-radius:6px; }
+  .ledger th, .ledger td{ text-align:left; padding:0.75rem 1rem; border-bottom:1px solid var(--rule); white-space:nowrap; }
+  .ledger th{ font-family:"IBM Plex Mono", monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-muted); background:var(--surface-2); }
+  .ledger td{ background:var(--surface); }
+  .ledger tr:last-child td{ border-bottom:none; }
+  .ledger td.num{ font-family:"IBM Plex Mono", monospace; font-variant-numeric:tabular-nums; }
+
+  .missing{ margin-top:1.5rem; background:var(--warn-bg); border:1px solid color-mix(in srgb, var(--warn) 35%, var(--rule)); border-radius:6px; padding:1.2rem 1.4rem; }
+  .missing h3{ font-size:1rem; font-weight:600; color:var(--warn); font-family:"Public Sans", sans-serif; }
+  .missing ul{ margin:0.7rem 0 0; padding-left:1.2rem; }
+  .missing li{ margin-bottom:0.55rem; font-size:0.93rem; }
+  .missing li:last-child{ margin-bottom:0; }
+  .missing li b{ color:var(--ink); }
+
+  /* ---- penetration map (hub & spoke) ---- */
+  .pen-map{ display:grid; grid-template-columns:1fr auto 1fr; gap:1.2rem; align-items:start; }
+  .pen-col{ display:flex; flex-direction:column; gap:0.6rem; }
+  .pen-col-title{ font-family:"IBM Plex Mono", monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:0.2rem; }
+  .pen-chip{ background:var(--surface); border:1px solid var(--rule); border-radius:5px; padding:0.55rem 0.8rem; font-size:0.88rem; }
+  .pen-hub{ align-self:center; text-align:center; background:var(--accent); color:var(--accent-ink); border-radius:8px; padding:1.4rem 1.1rem; width:132px; }
+  .pen-hub .eyebrow{ color:var(--accent-ink); opacity:0.75; }
+  .pen-hub strong{ display:block; font-family:"Fraunces", serif; font-size:1.15rem; margin-top:0.3rem; }
+  .pen-channels{ margin-top:1.4rem; display:flex; gap:0.6rem; flex-wrap:wrap; }
+  .pen-channels .pen-chip{ background:var(--surface-2); }
+
+  /* ---- case study ---- */
+  .case{ background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:1.8rem 1.9rem; }
+  .case-tag{ display:inline-block; background:var(--pine); color:var(--pine-ink); font-family:"IBM Plex Mono", monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.6rem; border-radius:3px; }
+  .case h3{ font-size:1.3rem; margin-top:0.7rem; font-weight:600; }
+  .case p{ color:var(--ink-muted); max-width:60ch; }
+  .feature-pair{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.2rem; margin-top:1.4rem; }
+  .feature{ border-top:2px solid var(--rule); padding-top:0.9rem; }
+  .feature h4{ font-family:"Public Sans", sans-serif; font-weight:700; font-size:0.98rem; }
+  .feature p{ font-size:0.9rem; margin-top:0.4rem; }
+  .example-card{ margin-top:0.9rem; background:var(--bg); border:1px dashed var(--rule); border-radius:5px; padding:0.8rem 1rem; font-size:0.85rem; }
+  .example-card .mono{ color:var(--ink-muted); }
+
+  .cover-label{ font-family:"IBM Plex Mono", monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:0.8rem; }
+  .cover-page{
+    max-width:320px; margin:0 auto; border-radius:8px; overflow:hidden;
+    border:1px solid var(--rule); box-shadow:0 6px 24px -12px rgba(0,0,0,0.35);
+  }
+  .cover-art{
+    aspect-ratio:3/4;
+    background:repeating-conic-gradient(var(--pine) 0deg 8deg, color-mix(in srgb, var(--pine) 55%, var(--surface)) 8deg 16deg);
+    display:flex; align-items:center; justify-content:center; padding:8%;
+  }
+  .cover-medallion{
+    width:100%; aspect-ratio:1; border-radius:50%; background:var(--accent); color:var(--accent-ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    box-shadow:0 0 0 6px var(--surface), 0 0 0 7px var(--rule), 0 0 0 15px var(--surface), 0 0 0 16px var(--rule);
+  }
+  .cover-medallion .wordmark{ font-family:"Fraunces", serif; font-weight:900; font-size:1.5rem; letter-spacing:-0.02em; font-variation-settings:"opsz" 60; }
+  .cover-medallion .series-label{ font-family:"IBM Plex Mono", monospace; font-size:0.56rem; letter-spacing:0.12em; text-transform:uppercase; margin-top:0.45rem; opacity:0.85; }
+  .cover-medallion .cover-num{ font-family:"Fraunces", serif; font-weight:900; font-size:2.3rem; margin-top:0.35rem; line-height:1; font-variation-settings:"opsz" 100; }
+  .cover-caption{
+    background:var(--surface); padding:0.9rem 1.1rem; text-align:center;
+    font-family:"IBM Plex Mono", monospace; font-size:0.68rem; letter-spacing:0.03em; color:var(--ink-muted);
+    line-height:1.7;
+  }
+  .cover-caption b{ color:var(--ink); font-weight:500; }
+
+  .status-flow{ display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-top:1.5rem; font-family:"IBM Plex Mono", monospace; font-size:0.76rem; }
+  .status-flow .chip{ background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:0.45rem 0.75rem; }
+  .status-flow .arrow{ color:var(--ink-muted); }
+
+  .archive-wall{ display:flex; gap:0.9rem; overflow-x:auto; padding:0.25rem 0.25rem 0.6rem; margin-top:1.4rem; }
+  .archive-card{ flex:0 0 auto; width:136px; background:var(--pine); color:var(--pine-ink); border-radius:5px; padding:1rem 0.9rem 0.9rem; text-align:left; }
+  .archive-card.current{ background:var(--accent); color:var(--accent-ink); border:2px dashed color-mix(in srgb, var(--pine-ink) 40%, transparent); }
+  .archive-card.unreleased{ background:transparent; border:1px dashed var(--rule); color:var(--ink-muted); }
+  .archive-card .a-num{ font-family:"Fraunces", serif; font-weight:900; font-size:1.7rem; line-height:1; }
+  .archive-card .a-meta{ font-family:"IBM Plex Mono", monospace; font-size:0.62rem; margin-top:0.55rem; letter-spacing:0.04em; opacity:0.9; }
+  .archive-card .a-badge{ display:inline-block; margin-top:0.5rem; font-family:"IBM Plex Mono", monospace; font-size:0.6rem; letter-spacing:0.06em; text-transform:uppercase; padding:0.15rem 0.4rem; border-radius:2px; background:rgba(0,0,0,0.15); }
+
+  .diagram-scroll{ overflow-x:auto; margin-top:1.6rem; padding-bottom:0.4rem; }
+  .flow-figure{ margin:0; width:1280px; }
+  .flow-figure svg{ display:block; }
+  .flow-figure figcaption{ margin-top:0.9rem; font-size:0.85rem; color:var(--ink-muted); font-family:"IBM Plex Mono", monospace; max-width:900px; line-height:1.6; }
+
+  footer{ border-top:1px solid var(--rule); padding-top:1.5rem; color:var(--ink-muted); font-size:0.85rem; }
+</style>
+
+<div class="page">
+
+  <div class="masthead">
+    <div class="eyebrow">Operating Framework — E-Commerce · No. 001</div>
+    <h1>Product.<br>A Brand Onboarding Map</h1>
+    <p>A reusable field manual for bringing any brand aboard a modern storefront — built in the spirit of the old outdoor catalogs: itemized, load-bearing, meant to be pulled off the shelf and used.</p>
+    <div class="tag-row">
+      <span class="tag">TEMPLATE — NOT BRAND-SPECIFIC</span>
+      <span class="tag">6-STAGE PIPELINE</span>
+      <span class="tag">ASSET · PAYMENT · MARKET SPECS</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>The Onboarding Pipeline</h2></div>
+    <p class="sec-dek">Six stages, in order — each one gates the next. A brand doesn't reach the catalog until it clears the one before it.</p>
+    <div class="pipeline-scroll">
+      <div class="pipeline">
+        <div class="stage">
+          <div class="stage-no">STAGE 1</div>
+          <h3>Apply &amp; Vet</h3>
+          <p>Brand submits intake form: category, price tier, production capacity, existing retail history. Screened against catalog fit and unit economics.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-no">STAGE 2</div>
+          <h3>Contract &amp; Terms</h3>
+          <p>Vendor agreement: commission or wholesale split, MAP pricing, return policy, insurance, lead times.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-no">STAGE 3</div>
+          <h3>Asset Intake</h3>
+          <p>Brand images, copy, sizing/measurement charts, and compliance docs (safety certs for baby/kids items) are collected against the spec sheet.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-no">STAGE 4</div>
+          <h3>Catalog Build</h3>
+          <p>Images run through the resize/ETL pipeline, listings are written, SKUs and variants are mapped, tax and shipping rules applied.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-no">STAGE 5</div>
+          <h3>QA &amp; Launch</h3>
+          <p>Checkout dry run, payment routing test (card + crypto), inventory sync check, soft launch to a limited audience.</p>
+        </div>
+        <div class="stage">
+          <div class="stage-no">STAGE 6</div>
+          <h3>Grow</h3>
+          <p>Full launch across chosen geographic, segment, and channel targets. Ongoing account management and reorder cadence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Image Capture Spec Sheet</h2></div>
+    <p class="sec-dek">What a brand's product photography must satisfy on the way in — so it's usable across catalog, zoom, and AI tooling without a reshoot.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Capture resolution</div>
+        <div class="value mono">≥ 3000 × 3000 px, 300 dpi source</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Source format</div>
+        <div class="value mono">RAW or TIFF, delivered as layered PSD</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Smartphone / HEIC intake</div>
+        <div class="value">Accepted from any brand without studio access — <span class="mono">HEIC · HEIF · Live Photo stills · JPG</span> from iPhone or Android, min. 12&nbsp;MP (≈4032×3024). Shoot on a plain surface in daylight; the pipeline handles the rest.</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Color profile</div>
+        <div class="value mono">sRGB, calibrated white balance</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Background</div>
+        <div class="value">Pure white <span class="mono">#FFFFFF</span> for catalog cut; separate lifestyle set for editorial</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Replaceable / versioned</div>
+        <div class="value">Layers kept editable so a single SKU image can be swapped without breaking the listing — old version archived, not overwritten</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Measurements</div>
+        <div class="value">Dimension overlay shot (garment laid flat with ruler, or product with scale reference) required per SKU for sizing accuracy</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">AI-editable</div>
+        <div class="value">Clean, even lighting and separable background so AI background-removal, virtual staging, and auto-tagging work without artifacts</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Angles required</div>
+        <div class="value mono">front · back · 3/4 · detail · scale</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Wholesaler fallback</div>
+        <div class="value">Manufacturer-supplied images can unblock a fast Stage&nbsp;4 launch when a brand has no photography of its own — but they're non-exclusive (every retailer carrying that product uses the same shot) and licensing must be confirmed before use. Flagged for replacement with the brand's own submission within <span class="mono">[ 60 days — TBD ]</span>, not treated as the canonical listing image long-term</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Resize &amp; ETL Spec Sheet</h2></div>
+    <p class="sec-dek">How a captured image becomes every size the storefront actually needs, automatically, on a naming convention that never collides.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Naming convention</div>
+        <div class="value mono">sku_color_angle_size.webp</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Size variants</div>
+        <div class="value mono">thumb 240px · grid 640px · PDP 1200px · zoom 3000px</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Delivery format</div>
+        <div class="value">WebP with JPEG fallback; transparent PNG for cutouts</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Format normalization</div>
+        <div class="value">Extract step decodes <span class="mono">HEIC / HEIF / RAW / JPG</span> to a common lossless intermediate, corrects iPhone's EXIF orientation flag, and remaps Display&nbsp;P3 (Apple's HEIC gamut) down to sRGB before anything else touches the file</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">AI compatibility</div>
+        <div class="value">Structured alt-text and embedded metadata per image so visual search and recommendation models can index it correctly</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Pipeline (E→T→L)</div>
+        <div class="value">Extract from vendor upload → validate against spec → transform (resize/tag/watermark) → load to CDN + catalog record</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Automation trigger</div>
+        <div class="value">Runs on upload; a failed validation blocks the SKU from Stage 4 (Catalog Build) until corrected</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Payments Ledger</h2></div>
+    <p class="sec-dek">What's accepted at checkout, and the gaps most brands miss when they add crypto without a compliance pass.</p>
+    <div class="ledger-wrap">
+      <table class="ledger">
+        <thead>
+          <tr><th>Method</th><th>Processor role</th><th>Minimum order</th><th>Settlement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Debit / credit card</td><td>PCI-compliant gateway (e.g. Stripe, Adyen)</td><td class="num">—</td><td>Fiat, 2–3 business days</td></tr>
+          <tr><td>Bitcoin</td><td>Crypto payment processor with auto-conversion</td><td class="num">Orders over $X</td><td>Converted to fiat at time of sale</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="missing">
+      <h3>What you're likely missing</h3>
+      <ul>
+        <li><b>PCI-DSS scope</b> — never store raw card numbers yourself; route everything through the certified gateway so your own systems stay out of PCI scope.</li>
+        <li><b>Instant crypto conversion</b> — settle Bitcoin to fiat immediately through the processor (e.g. BitPay, Coinbase Commerce, OpenNode) rather than holding BTC; otherwise a price swing between order and settlement is your loss, not the customer's.</li>
+        <li><b>Crypto refund policy</b> — on-chain payments are effectively irreversible. Publish a clear policy up front: refunds as store credit, not a reverse transaction.</li>
+        <li><b>AML / KYC threshold</b> — large crypto orders may trigger money-transmission or reporting obligations depending on jurisdiction; your processor should flag these, but you need a written policy for what happens next.</li>
+        <li><b>Quote-lock window</b> — show the BTC-equivalent price with a short lock (e.g. 10–15 minutes) at checkout, since BTC/USD can move meaningfully during a session.</li>
+        <li><b>Fraud &amp; chargebacks</b> — for card orders: AVS/CVV checks, 3-D Secure on higher-value carts, and a documented dispute-response process. Crypto orders don't have chargebacks, which cuts fraud risk but removes the buyer's safety net — worth stating clearly at checkout.</li>
+        <li><b>Tax treatment</b> — a Bitcoin sale is still a taxable sale at the fiat value on the day of the transaction, regardless of what the customer paid in; keep that record even though you never hold the coin.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Checkout Page</h2></div>
+    <p class="sec-dek">Where the payments ledger becomes a page — cart to confirmation, with the crypto quote-lock actually visible to the customer.</p>
+    <div class="status-flow">
+      <span class="chip">Cart</span><span class="arrow">→</span>
+      <span class="chip">Shipping</span><span class="arrow">→</span>
+      <span class="chip">Payment method</span><span class="arrow">→</span>
+      <span class="chip">Confirm</span><span class="arrow">→</span>
+      <span class="chip">Receipt</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Cart summary</div>
+        <div class="value">Itemized list with live totals; tax and shipping calculated before the payment step, never as a surprise on confirm</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Shipping &amp; guest checkout</div>
+        <div class="value">Guest checkout allowed, account optional; address validated before payment, not after a failed charge</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Payment method selector</div>
+        <div class="value">Card or Bitcoin, chosen up front — the rest of the page adapts to the choice rather than showing both forms at once</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Card flow</div>
+        <div class="value">Hosted, tokenized fields from the PCI gateway — the card number never touches your own servers, only a token does</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Bitcoin flow</div>
+        <div class="value">BTC-equivalent price shown with a live countdown (the quote-lock window from Section 04); QR code + address generated per order; page polls for on-chain confirmation</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Minimum-order enforcement</div>
+        <div class="value">The Bitcoin option only activates once cart total clears the threshold — enforced server-side when the payment is created, not just hidden in the UI</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Confirmation state</div>
+        <div class="value">Order number and receipt; for a gift order, a direct link into the Saved List or Family Tree flow if either was attached to the cart</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Error handling</div>
+        <div class="value">Card decline, expired BTC quote, and underpayment are three different messages with three different recovery actions — never one generic "something went wrong"</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Saved List / Registry Page</h2></div>
+    <p class="sec-dek">One list, shareable by link — built once as generic infrastructure, reused anywhere a gift gets given: a nursery, a wedding, a birthday.</p>
+    <div class="status-flow">
+      <span class="chip">Created</span><span class="arrow">→</span>
+      <span class="chip">Shared</span><span class="arrow">→</span>
+      <span class="chip">Reserved / Purchased</span><span class="arrow">→</span>
+      <span class="chip">Closed</span><span class="arrow">→</span>
+      <span class="chip">Archived (private)</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Creation</div>
+        <div class="value">Owner adds items from any product page ("add to list") or builds one from scratch; the list gets a name and a privacy setting up front</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Item states</div>
+        <div class="value mono">open → reserved → purchased</div>
+        <div class="value" style="margin-top:0.3rem;">Reserved means a guest has claimed intent without buying yet — prevents two people converging on the same gift</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Sharing</div>
+        <div class="value">Link-based, no account required to view or reserve; owner can leave it open to anyone with the link or restrict it to an invited guest list</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">What guests see</div>
+        <div class="value">Item status only (open/reserved/purchased) — never who reserved or bought it, which keeps duplicate-prevention working without turning gift-giving into a public ledger</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">What the owner sees</div>
+        <div class="value">The full list and totals; which specific items are purchased is hidden by default (an optional "reveal purchases" toggle exists for owners who don't want the surprise)</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Checkout integration</div>
+        <div class="value">Buying a listed item through Section 05's checkout auto-updates that item's state and ships to the address saved on the list, skipping duplicate address entry</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Cross-vertical</div>
+        <div class="value">Generic by design — not baby-specific. The Family Tree and Birth-Story features are a baby-vertical layer bolted on top when a list is tagged that way, not part of the base list</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">After the event</div>
+        <div class="value">Auto-closes <span class="mono">8 months</span> after creation — long enough for late well-wishers, short enough that lists don't sit open indefinitely. A reminder goes to the owner 2 weeks out, with the option to extend or close early</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Shipping / Fulfillment Page</h2></div>
+    <p class="sec-dek">Where a paid order becomes a package — carrier selection, gift-safe packing slips, and tracking that actually updates.</p>
+    <div class="status-flow">
+      <span class="chip">Paid</span><span class="arrow">→</span>
+      <span class="chip">Packed</span><span class="arrow">→</span>
+      <span class="chip">Shipped</span><span class="arrow">→</span>
+      <span class="chip">Delivered</span><span class="arrow">→</span>
+      <span class="chip">Returned (optional)</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Order intake</div>
+        <div class="value">Paid orders drop into the fulfillment queue automatically from checkout — no manual handoff step to forget</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Carrier &amp; rate selection</div>
+        <div class="value">Multi-carrier rate shopping per address (domestic + regional carriers abroad) — the cheapest/fastest option surfaces per order, not one fixed carrier for everything</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Gift packing slip</div>
+        <div class="value">Orders flagged from the Section&nbsp;06 registry ship with a price-free packing slip — the recipient sees what arrived, not what it cost</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">International shipping</div>
+        <div class="value">Duties/customs forms auto-generated for cross-border orders; landed cost (duties included) is shown at checkout, not billed as a surprise at the door</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Tracking</div>
+        <div class="value">Real carrier tracking number pushed to the order page and email as it updates — not a static "shipped" label that never changes again</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Returns / exchanges</div>
+        <div class="value">Prepaid return label generated straight from the order page for domestic orders, no support ticket needed; international returns handled case by case — cost and customs vary too much to automate cleanly</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Scope</div>
+        <div class="value">Physical product only. The Seasonal Catalog piece (Section&nbsp;20) is never packed or shipped — it stays fully digital, consistent with the no-print rule</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>Returns &amp; Customer Support</h2></div>
+    <p class="sec-dek">Where a bad fit or a bad experience gets resolved — self-service first, a real person when self-service isn't enough.</p>
+    <div class="status-flow">
+      <span class="chip">Requested</span><span class="arrow">→</span>
+      <span class="chip">Reviewed</span><span class="arrow">→</span>
+      <span class="chip">Refunded / Exchanged</span><span class="arrow">→</span>
+      <span class="chip">Closed</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Self-service initiation</div>
+        <div class="value">Started from the order page — no support ticket required for a standard return or exchange inside the window</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Return window</div>
+        <div class="value mono">[ 30 days from delivery — set per Stage 2 vendor terms ]</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Refund — card orders</div>
+        <div class="value">Refunded to the original card, on the processor's standard timeline</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Refund — Bitcoin orders</div>
+        <div class="value">Store credit only, never a reverse on-chain transaction — same policy set in Section 04, restated here so support can't improvise around it</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Gift returns</div>
+        <div class="value">A recipient can exchange (not refund) using the gift receipt's order reference — the giver's payment method and price stay hidden, same privacy line drawn in Section 07's packing slip</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Support channels &amp; SLA</div>
+        <div class="value">Chat and email are the front line; phone is reserved for escalations, not first contact. <span class="mono">[ First response within X hours — TBD ]</span></div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">What support handles</div>
+        <div class="value">Order/shipping issues, registry disputes (an item wrongly marked purchased), and anything the self-serve controls in Section&nbsp;09 don't cover</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Escalation path</div>
+        <div class="value">Anything unresolved in chat or self-service rolls up to a named support lead — never left open in a queue indefinitely</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>Account / Profile Page</h2></div>
+    <p class="sec-dek">Optional by default, useful once created — where order history, saved lists, and personal data actually live.</p>
+    <div class="tag-row">
+      <span class="tag">Orders</span>
+      <span class="tag">Saved Lists</span>
+      <span class="tag">Family Trees</span>
+      <span class="tag">Payment Methods</span>
+      <span class="tag">Addresses</span>
+      <span class="tag">Privacy &amp; Data</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Creation</div>
+        <div class="value">Optional at checkout (Section&nbsp;05's guest flow) or created any time from login — never required to place an order</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Order history</div>
+        <div class="value">Full order list with live status and tracking pulled from Section&nbsp;07's fulfillment queue, not a static snapshot taken at purchase</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Saved lists</div>
+        <div class="value">Every registry the account owns or has starred, in one place — reads straight from Section&nbsp;06</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Family tree data</div>
+        <div class="value">Any Family Tree page built for a gift (Section&nbsp;28) is private to the account by default — never exposed outside the specific gift link it was created for</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Payment methods</div>
+        <div class="value">Saved card tokens only, never raw numbers — stays inside the PCI scope set in Section&nbsp;04. Bitcoin has no "saved method"; every order gets a fresh quote</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Addresses</div>
+        <div class="value">Saved shipping addresses with a default; syncs with the ship-to address a registry (Section&nbsp;06) has on file</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Privacy &amp; data controls</div>
+        <div class="value">View, edit, or delete personal data entered anywhere on the site — including the heritage note (Section&nbsp;28) — self-serve, without routing through support (Section&nbsp;08)</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Account deletion</div>
+        <div class="value">Full self-serve deletion of the account and its data; past orders are retained but anonymized, since financial records have their own legal retention requirement independent of account status</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">10</span><h2>Homepage / Landing Page</h2></div>
+    <p class="sec-dek">The one page every path starts from — seasonal art up front, but never blocking the exit to Search.</p>
+    <div class="tag-row">
+      <span class="tag">Hero</span>
+      <span class="tag">Curated Rails</span>
+      <span class="tag">Personalized Module</span>
+      <span class="tag">Trust Signals</span>
+      <span class="tag">Footer</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Hero</div>
+        <div class="value">The current Collector's Series art (Section&nbsp;20) featured above the fold — but it never gates entry. A persistent "Shop now" sits alongside it, not behind it</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Navigation</div>
+        <div class="value">Primary nav routes straight into Search/Browse's categories and occasion facets (Section&nbsp;11), plus direct links to Account, Cart, and Saved Lists</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Curated rails</div>
+        <div class="value">Editorially chosen product groupings, not purely algorithmic — the catalog-voice equivalent of a magazine's "editor's picks," distinct from a pure recommendation grid</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Personalized module</div>
+        <div class="value">A returning visitor with an open registry sees a "continue your list" module; a first-time visitor sees the seasonal hero and top categories instead</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Trust signals</div>
+        <div class="value">Accepted payment methods (Section&nbsp;04), gift-ready messaging, and shipping/return shortcuts (Sections&nbsp;07–08) surfaced near the fold, not buried in the footer</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Hero animation performance</div>
+        <div class="value">The Lottie/vector hero motion specified in Section&nbsp;20 loads deferred — nav and the "Shop now" CTA render first regardless of how long the animation takes</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Landing-page fragmentation</div>
+        <div class="value">The Seasonal Catalog and vertical case studies (e.g. First Gifts) get their own indexable URLs, not folded into the one root homepage — so paid or organic traffic can land directly on the relevant page</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Footer</div>
+        <div class="value">Utility links — About, Support (Section&nbsp;08), Artist Submission (Section&nbsp;21), policies</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Search / Browse Page</h2></div>
+    <p class="sec-dek">How a customer actually finds a product across every onboarded brand — not just the ones with the biggest ad budget.</p>
+    <div class="tag-row">
+      <span class="tag">Category</span>
+      <span class="tag">Price</span>
+      <span class="tag">Brand</span>
+      <span class="tag">Availability</span>
+      <span class="tag">Occasion</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Index source</div>
+        <div class="value">Built from the Stage&nbsp;4 catalog record — title, brand, category, tags, plus the structured alt-text from Section&nbsp;03's AI-compatibility metadata. No separate content entry</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Facets / filters</div>
+        <div class="value">Category, price range, brand, availability, and occasion — the occasion facet is segment-driven, pulled from the customer segments named in the Market Penetration Map</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Visual / "find similar" search</div>
+        <div class="value">Runs on the same AI-editable image metadata specified in Section&nbsp;02 — no separate embedding pipeline to build or maintain</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Sort options</div>
+        <div class="value mono">Relevance (default) · Price · Newest · Best-selling</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Cold-start fairness</div>
+        <div class="value">A brand fresh out of Stage&nbsp;5 (QA &amp; Launch) gets a visibility window before full relevance ranking kicks in, so a new listing isn't buried under established sellers on day one</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Wholesaler-fallback images</div>
+        <div class="value">A listing still running on Section&nbsp;02's fallback imagery isn't boosted in ranking — search stays honest about presentation quality, not just catalog completeness</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Out-of-stock handling</div>
+        <div class="value">Stays visible with a "notify me" option rather than disappearing — keeps search results consistent and still captures demand</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Registry quick-add</div>
+        <div class="value">"Add to list" is available straight from the browse grid or search results, without opening the product page first — reads and writes to Section&nbsp;06</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">12</span><h2>Product Suggestion Capture</h2></div>
+    <p class="sec-dek">Where a customer tells you what you don't carry — captured at the moment of highest intent, not gated behind signup.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Primary capture point</div>
+        <div class="value">Search's zero-result state (Section&nbsp;11) — the empty page itself becomes the request form, pre-filled with what they searched for</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Secondary capture point</div>
+        <div class="value">A standing "Suggest a product" link in Account (Section&nbsp;09), for anytime submissions unrelated to a search</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Not at signup, not on the homepage</div>
+        <div class="value">Account creation stays friction-free per Section&nbsp;09's rule, and the homepage hero keeps its "Shop now" priority per Section&nbsp;10 — this doesn't compete with either</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Optional email</div>
+        <div class="value">Used only to notify the customer if the product is ever carried — no marketing use without a separate opt-in, same discipline as the heritage note in Section&nbsp;28</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Routing</div>
+        <div class="value">Suggestions land in a queue on the Admin dashboard (Section&nbsp;16) and get aggregated in Analytics (Section&nbsp;17) — a cluster of requests for one category is a direct signal for Stage&nbsp;1 brand outreach (Section&nbsp;01)</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">No promise implied</div>
+        <div class="value">Submitting a suggestion never implies the product will be carried — the copy says "we'll consider it," not "we'll get it"</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">13</span><h2>Product Detail Page</h2></div>
+    <p class="sec-dek">Where zoom images, variant selection, and the registry quick-add meet — one product, every path to owning it.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Image gallery</div>
+        <div class="value">The full angle set from Section&nbsp;02 (front, back, 3/4, detail, scale) at the PDP and zoom tiers from Section&nbsp;03's resize pipeline</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Variant selection</div>
+        <div class="value">Color/size swatches swap the gallery image, price, and stock status in place — no full page reload</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Price display</div>
+        <div class="value">Base price always shown; the BTC-equivalent estimate only appears once the cart total would actually clear the Section&nbsp;04 threshold — no misleading quote on a single low-value item</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Stock &amp; availability</div>
+        <div class="value">Same rule as Search (Section&nbsp;11) — an out-of-stock item stays visible with a "notify me" option, never disappears</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Primary actions</div>
+        <div class="value">Add to Cart (into Section&nbsp;05's checkout) and Add to List (into Section&nbsp;06's registry) sit side by side — the same product, two different paths</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Gift options</div>
+        <div class="value">The gift-wrap / price-free packing slip toggle (Section&nbsp;07) lives on the PDP itself, not buried at checkout — a deliberate choice, not a silent default</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Vertical-specific module</div>
+        <div class="value">Baby-gift SKUs surface a link into the Family Tree / Birth-Story flow (Section&nbsp;28) as an add-on module; general merchandise PDPs don't show it</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Reviews</div>
+        <div class="value">Shown with a stated moderation policy — unverified reviews would undercut the same trust signals the homepage (Section&nbsp;10) leads with</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">14</span><h2>Homepage → Checkout Flow</h2></div>
+    <p class="sec-dek">The pages above, drawn as one path — with the registry detour built in, not bolted on.</p>
+    <div class="diagram-scroll">
+      <figure class="flow-figure">
+        <svg viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="Flow diagram: Homepage leads to Search or Browse, then to a Product Detail Page, which splits into two paths — Add to Cart, which goes straight to Checkout, and Add to List, which goes to the Registry and only reaches Checkout later when a guest buys from the list. Checkout leads to Confirmation. A dashed shortcut lets a returning visitor go from Homepage directly to Add to List, bypassing Search and the Product Detail Page.">
+          <defs>
+            <marker id="flowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <polygon points="0,0 10,5 0,10" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <rect x="20" y="142" width="160" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="100" y="166" text-anchor="middle" font-size="13" fill="currentColor">Homepage</text>
+          <text x="100" y="184" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">Sec. 10</text>
+
+          <rect x="250" y="142" width="160" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="330" y="166" text-anchor="middle" font-size="13" fill="currentColor">Search / Browse</text>
+          <text x="330" y="184" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">Sec. 11</text>
+
+          <rect x="480" y="142" width="160" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="560" y="166" text-anchor="middle" font-size="13" fill="currentColor">Product Detail</text>
+          <text x="560" y="184" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">Sec. 12</text>
+
+          <rect x="720" y="47" width="160" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="800" y="71" text-anchor="middle" font-size="13" fill="currentColor">Add to Cart</text>
+          <text x="800" y="89" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">immediate</text>
+
+          <rect x="720" y="237" width="160" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="800" y="261" text-anchor="middle" font-size="13" fill="currentColor">Add to List</text>
+          <text x="800" y="279" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">→ Registry, Sec. 06</text>
+
+          <rect x="940" y="142" width="160" height="56" rx="6" fill="var(--accent)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="1020" y="166" text-anchor="middle" font-size="13" fill="var(--accent-ink)">Checkout</text>
+          <text x="1020" y="184" text-anchor="middle" font-size="11" fill="var(--accent-ink)" opacity="0.85">Sec. 05</text>
+
+          <rect x="1130" y="142" width="130" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="1195" y="166" text-anchor="middle" font-size="13" fill="currentColor">Confirmation</text>
+          <text x="1195" y="184" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">receipt</text>
+
+          <line x1="180" y1="170" x2="245" y2="170" stroke="currentColor" stroke-width="1.5" marker-end="url(#flowArrow)"/>
+          <line x1="410" y1="170" x2="475" y2="170" stroke="currentColor" stroke-width="1.5" marker-end="url(#flowArrow)"/>
+          <line x1="640" y1="155" x2="716" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#flowArrow)"/>
+          <line x1="640" y1="185" x2="716" y2="250" stroke="currentColor" stroke-width="1.5" marker-end="url(#flowArrow)"/>
+          <line x1="880" y1="90" x2="936" y2="152" stroke="currentColor" stroke-width="1.5" marker-end="url(#flowArrow)"/>
+          <line x1="1100" y1="170" x2="1126" y2="170" stroke="currentColor" stroke-width="1.5" marker-end="url(#flowArrow)"/>
+
+          <line x1="880" y1="245" x2="936" y2="190" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#flowArrow)"/>
+          <text x="925" y="212" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">later</text>
+
+          <path d="M100,198 L100,265 L716,265" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#flowArrow)"/>
+          <text x="410" y="255" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">returning visitor: continue list (Sec. 10)</text>
+        </svg>
+        <figcaption>Two ways into checkout: a straight add-to-cart path, and an add-to-list path that only reaches checkout later, when a guest buys from the registry — with a shortcut for returning visitors who skip search entirely.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">15</span><h2>Checkout → Confirmation Error States</h2></div>
+    <p class="sec-dek">The three error paths named in Section&nbsp;05, drawn as what they actually are — three distinct loops back to payment, not one dead end.</p>
+    <div class="diagram-scroll">
+      <figure class="flow-figure">
+        <svg viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="State diagram: a checkout payment attempt branches into four outcomes. Success leads down to Confirmation. Card Decline, Quote Expired, and Underpayment are each drawn with a dashed border and a dashed arrow looping back up to the payment attempt, labeled with their own distinct recovery action — retry with a new card, refresh the Bitcoin quote, or top up the remaining balance.">
+          <defs>
+            <marker id="errArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <polygon points="0,0 10,5 0,10" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <rect x="460" y="42" width="280" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="600" y="66" text-anchor="middle" font-size="13" fill="currentColor">Payment Attempt</text>
+          <text x="600" y="84" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">Sec. 05, Checkout</text>
+
+          <rect x="200" y="192" width="170" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="285" y="216" text-anchor="middle" font-size="13" fill="currentColor">Success</text>
+          <text x="285" y="234" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">payment confirmed</text>
+
+          <rect x="410" y="192" width="170" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="495" y="216" text-anchor="middle" font-size="13" fill="currentColor">Card Decline</text>
+          <text x="495" y="234" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">retry: new card</text>
+
+          <rect x="620" y="192" width="170" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="705" y="216" text-anchor="middle" font-size="13" fill="currentColor">Quote Expired</text>
+          <text x="705" y="234" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">retry: refresh quote</text>
+
+          <rect x="830" y="192" width="170" height="56" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="915" y="216" text-anchor="middle" font-size="13" fill="currentColor">Underpayment</text>
+          <text x="915" y="234" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">retry: top up balance</text>
+
+          <rect x="200" y="332" width="170" height="56" rx="6" fill="var(--accent)" stroke="currentColor" stroke-width="1.5"/>
+          <text x="285" y="356" text-anchor="middle" font-size="13" fill="var(--accent-ink)">Confirmation</text>
+          <text x="285" y="374" text-anchor="middle" font-size="11" fill="var(--accent-ink)" opacity="0.85">receipt</text>
+
+          <line x1="516" y1="98" x2="291" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#errArrow)"/>
+          <line x1="572" y1="98" x2="495" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#errArrow)"/>
+          <line x1="628" y1="98" x2="705" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#errArrow)"/>
+          <line x1="684" y1="98" x2="909" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#errArrow)"/>
+
+          <line x1="285" y1="248" x2="285" y2="328" stroke="currentColor" stroke-width="1.5" marker-end="url(#errArrow)"/>
+
+          <line x1="440" y1="192" x2="504" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#errArrow)"/>
+          <line x1="660" y1="192" x2="604" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#errArrow)"/>
+          <line x1="870" y1="192" x2="704" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#errArrow)"/>
+        </svg>
+        <figcaption>Each error state carries its own message and its own way back — never a generic failure screen. An underpayment left unresolved after the retry window escalates to Support (Section&nbsp;08) rather than looping forever.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">16</span><h2>Admin / Vendor Dashboard</h2></div>
+    <p class="sec-dek">The back office every other page in this map assumes exists — where a brand manages its own listings, and staff manage the pipeline.</p>
+    <div class="tag-row">
+      <span class="tag">Listings</span>
+      <span class="tag">Inventory</span>
+      <span class="tag">Orders</span>
+      <span class="tag">Payouts</span>
+      <span class="tag">Pipeline Review</span>
+      <span class="tag">Analytics</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Access &amp; roles</div>
+        <div class="value">Two tiers on one login surface: Vendor (a brand's own team, scoped to only their catalog and orders) and Admin/staff (cross-brand oversight, pipeline and artist review)</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Listings management</div>
+        <div class="value">Where the Stage&nbsp;4 catalog build actually gets edited after launch — price changes, variant updates, re-running Sections&nbsp;02–03's image pipeline on a replacement photo</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Inventory &amp; stock</div>
+        <div class="value">Vendor updates counts directly; crossing the low-stock threshold flips a listing into Section&nbsp;13's "notify me" state automatically — no manual toggle to forget</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Orders &amp; fulfillment</div>
+        <div class="value">A vendor sees their own orders with Section&nbsp;07's shipping status and a mark-as-shipped action; gift-flagged orders show that they're a gift, never the giver's payment details</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Payouts</div>
+        <div class="value">The commission/wholesale split set in Stage&nbsp;2's vendor agreement, calculated per settlement cycle — a view-only ledger, not something a vendor can edit</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Pipeline review (admin)</div>
+        <div class="value">Where staff actually move a brand or an artist submission through its stages — Stage&nbsp;1 vetting, Section&nbsp;21's Submitted→Selected flow — the operational side of the status chips shown elsewhere in this map</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Analytics</div>
+        <div class="value">Sales and traffic by the geographic/segment/channel axes from the Market Penetration Map, plus visibility into where a listing sits in Section&nbsp;11's cold-start fairness window — shown as a countdown, not hidden from the vendor</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Audit trail</div>
+        <div class="value">Every price change, stock edit, and listing edit is logged with who and when — needed for the Section&nbsp;23 treasury handoff and for resolving Section&nbsp;08 support disputes</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">17</span><h2>Analytics / Metrics Dashboard</h2></div>
+    <p class="sec-dek">Business health, not day-to-day management — every number here traces back to one section above as its source of truth.</p>
+    <div class="tag-row">
+      <span class="tag">Funnel Health</span>
+      <span class="tag">GMV &amp; Payments</span>
+      <span class="tag">Registry Engagement</span>
+      <span class="tag">Discovery Health</span>
+      <span class="tag">Support Load</span>
+      <span class="tag">Market Coverage</span>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Onboarding funnel</div>
+        <div class="value">Conversion rate through each stage of Section&nbsp;01's pipeline and average time-to-launch — flags where brands stall, not just how many made it through</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">GMV &amp; payment mix</div>
+        <div class="value">Total sales, average order value, and the card-vs-Bitcoin split from Section&nbsp;04 — tracked separately, since a shifting mix changes fraud and settlement exposure</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Registry engagement</div>
+        <div class="value">Share of orders placed through a Saved List (Section&nbsp;06), creation-to-close conversion, and how many lists hit the 8-month auto-close versus closing early</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Discovery health</div>
+        <div class="value">Search zero-result rate, plus a count of live listings still running on Section&nbsp;02's wholesaler-fallback imagery past its 60-day window — a housekeeping metric, not a vanity one</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Seasonal catalog engagement</div>
+        <div class="value">Views and dwell time on the current Collector's Series piece (Section&nbsp;20) versus browse-through to the Archive (Section&nbsp;22) — measures whether the seasonal art pulls traffic or just decorates the homepage</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Support load</div>
+        <div class="value">Ticket volume by category from Section&nbsp;08, return rate, and SLA adherence — registry disputes tracked separately, since they're a different failure mode than a damaged product</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Market coverage</div>
+        <div class="value">Performance against the three axes in the Market Penetration Map (Section&nbsp;19) — geographic, segment, channel — shown as coverage gaps, not just totals</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Data ownership</div>
+        <div class="value">This dashboard reads from every system above; it doesn't duplicate or own data, so a number here always traces back to one authoritative section rather than drifting out of sync with it</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">18</span><h2>Trade Partner Deck</h2></div>
+    <p class="sec-dek">The pitch a buyer actually gets — built from data this map already tracks, never written fresh each cycle.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Audience</div>
+        <div class="value">Retail buyers, wholesale partners, press, and prospective brands sizing up whether to apply — one deck, several entry points</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Format</div>
+        <div class="value">An exportable PDF/slide deck — unlike the Seasonal Catalog (Section&nbsp;20), this one is meant to be printed, saved, and forwarded. No print restriction here</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Content sourcing</div>
+        <div class="value">Auto-assembled from Section&nbsp;17's live metrics — GMV, funnel conversion, market coverage — rather than hand-written each cycle, so the numbers never go stale</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Brand story</div>
+        <div class="value">Borrows the current Seasonal Catalog artwork (Section&nbsp;20) as the visual showcase; the imagery itself still never leaves the site as a standalone printable asset — the deck references it, it doesn't extract it</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Onboarding pitch</div>
+        <div class="value">For prospective brands: a condensed version of Section&nbsp;01's pipeline — what joining looks like — with a real time-to-launch figure pulled from Section&nbsp;17's funnel metric, not an aspirational number</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Refresh cadence</div>
+        <div class="value">Regenerated each quarter alongside the seasonal catalog refresh — never more than one season out of date</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Distribution &amp; gating</div>
+        <div class="value">Sent directly by a sales/partnerships contact or pulled from a gated partner page — never linked from the public homepage (Section&nbsp;10), keeping wholesale figures out of public search</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">What it isn't</div>
+        <div class="value">Not the Seasonal Catalog, and not a substitute for the storefront — a pitch document, not a shopping surface</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">19</span><h2>Market Penetration Map</h2></div>
+    <p class="sec-dek">Every brand is placed against the same three axes before launch — where it sells, to whom, and through what.</p>
+    <div class="pen-map">
+      <div class="pen-col">
+        <div class="pen-col-title">Geographic</div>
+        <div class="pen-chip">Domestic — home market first</div>
+        <div class="pen-chip">Regional expansion (border-adjacent)</div>
+        <div class="pen-chip">International, duties &amp; customs cleared</div>
+      </div>
+      <div class="pen-hub">
+        <div class="eyebrow">HUB</div>
+        <strong>Product</strong>
+      </div>
+      <div class="pen-col">
+        <div class="pen-col-title">Customer segments</div>
+        <div class="pen-chip">Gift-givers (occasion-driven)</div>
+        <div class="pen-chip">Core lifestyle / repeat buyer</div>
+        <div class="pen-chip">Registry &amp; group-gifting</div>
+      </div>
+    </div>
+    <div class="pen-channels">
+      <span class="pen-col-title" style="align-self:center;">Sales channels →</span>
+      <div class="pen-chip">Owned storefront</div>
+      <div class="pen-chip">Marketplace (Amazon / Etsy)</div>
+      <div class="pen-chip">Retail wholesale partners</div>
+      <div class="pen-chip">Print / digital catalog</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">20</span><h2>Seasonal Catalog — Collector's Series</h2></div>
+    <p class="sec-dek">Not a trade PDF, not a print run. Each season's catalog is a commissioned art piece from book &amp; paper artists — published to the site, then retired when the next one drops.</p>
+
+    <div class="cover-label">Cover page — season launch artwork (placeholder, for reference)</div>
+    <div class="cover-page">
+      <div class="cover-art">
+        <div class="cover-medallion">
+          <div class="wordmark">Product</div>
+          <div class="series-label">Collector's Series</div>
+          <div class="cover-num">No. ___</div>
+        </div>
+      </div>
+      <div class="cover-caption">
+        <b>Artwork —</b> [Designer / Studio Name(s)]<br>
+        <b>Season —</b> [Season, Year] &nbsp;·&nbsp; <b>Archived —</b> [Retirement date]
+      </div>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Commissioned by</div>
+        <div class="value">Book &amp; paper artists — fine arts majors, working in the tradition of hand-built and hand-printed editions</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Format</div>
+        <div class="value">An on-site animated piece, not a print file. A view-only PDF embed (your placement) may accompany it for reference; printing is disabled at the viewer level, not left to customer restraint</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Lifespan</div>
+        <div class="value">One season. At season's end the piece "disintegrates" — pulled from the live site and filed into a collector's archive, never deleted</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Numbering</div>
+        <div class="value mono">Collector's Series No. 01, No. 02, No. 03…</div>
+        <div class="value" style="margin-top:0.3rem;">Same convention as a numbered print run — the archive becomes the full set over time</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Visual reference</div>
+        <div class="value">Mid-century gig posters &amp; record-cover collector series — Fillmore-era bills, 2–3 spot-color screen-print palettes, hand-lettering</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">On-site animation format</div>
+        <div class="value">Illustrated motion (paper folds, torn-edge transitions) as <span class="mono">Lottie / dotLottie</span> vector; meme-style clips as animated <span class="mono">WebP/AVIF</span> or muted looped video — sprite sheets reserved only for frame-precise pixel animation, not the general case</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">21</span><h2>Designer / Artist Submission</h2></div>
+    <p class="sec-dek">Where the artists behind the Collector's Series get discovered — a public intake page, not a portfolio DM.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Who submits</div>
+        <div class="value">Book &amp; paper artists, fine arts majors, illustrators working in the collector-series aesthetic — individuals or small studios</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Fields collected</div>
+        <div class="value">Name/studio, portfolio (link or upload — same intake spec as product photography, HEIC included), medium &amp; technique, a season concept pitch, availability, rate ask</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Rights on submission</div>
+        <div class="value">Portfolio samples are reviewed only — no rights transfer, no usage, until a commission is offered and signed</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Rights on selection</div>
+        <div class="value">A one-season display license plus a standing license for the archived preview; artist retains ownership/copyright — no reprint or merchandising without a separate agreement</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Review cycle</div>
+        <div class="value">Batched per season, not rolling — a small curatorial panel reviews ahead of the next open "No. ___" slot</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Compensation</div>
+        <div class="value mono">[ Flat commission fee — TBD per season budget ]</div>
+      </div>
+    </div>
+
+    <div class="status-flow">
+      <span class="chip">Submitted</span><span class="arrow">→</span>
+      <span class="chip">Under review</span><span class="arrow">→</span>
+      <span class="chip">Selected</span><span class="arrow">→</span>
+      <span class="chip">In production</span><span class="arrow">→</span>
+      <span class="chip">Delivered</span><span class="arrow">→</span>
+      <span class="chip">Archived</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">22</span><h2>The Collector's Archive</h2></div>
+    <p class="sec-dek">Where a season goes when it disintegrates. Not deleted — filed, so the numbered set keeps growing.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">What moves to archive</div>
+        <div class="value">The full artwork/animation file, the designer credit block, the season title, and the retirement date — the same record kept live on the poster card, just relocated</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Presentation</div>
+        <div class="value">A preserved, looping preview of the original piece — not the full seasonal site takeover. Still view-only: no print, no download, same as when it was live</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Access</div>
+        <div class="value">Public-facing. Unlike the live season's tight one-season window, browsing past editions is meant to be part of the brand experience — a "See past seasons" gallery, not a gated portal</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Numbering integrity</div>
+        <div class="value">Sequential and permanent — a season with no commissioned piece still holds its number, marked <span class="mono">Unreleased</span> rather than skipped, the way a numbered pressing keeps its gaps visible</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Source retention</div>
+        <div class="value">Original high-res files kept internally even though nothing is printed today — a future licensing or exhibition decision shouldn't depend on whether anyone thought to save a copy</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Where it lives</div>
+        <div class="value">Its own archive page, linked from the current season — an extension of Stage&nbsp;6 (Grow): return visits driven by nostalgia and the completeness of the set</div>
+      </div>
+    </div>
+
+    <div class="archive-wall">
+      <div class="archive-card">
+        <div class="a-num">01</div>
+        <div class="a-meta">[Artist] · [Season, Year]</div>
+        <div class="a-badge">Archived</div>
+      </div>
+      <div class="archive-card">
+        <div class="a-num">02</div>
+        <div class="a-meta">[Artist] · [Season, Year]</div>
+        <div class="a-badge">Archived</div>
+      </div>
+      <div class="archive-card unreleased">
+        <div class="a-num">03</div>
+        <div class="a-meta">[Season, Year]</div>
+        <div class="a-badge">Unreleased</div>
+      </div>
+      <div class="archive-card current">
+        <div class="a-num">04</div>
+        <div class="a-meta">[Artist] · [Season, Year]</div>
+        <div class="a-badge">Live now</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">23</span><h2>Treasury &amp; Tax — Pending Professional Counsel</h2></div>
+    <p class="sec-dek">Belongs in Stage 2 (Contract &amp; Terms) alongside the vendor and entity paperwork — flagged open here rather than filled in with a guess.</p>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="label">Entity &amp; tax structure</div>
+        <div class="value">Pass-through LLC vs. S-corp election vs. C-corp — the right call depends on revenue level, state, ownership split, and owner-pay strategy. <b>Set by a CPA or tax attorney</b>, not by this map.</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Idle operating cash</div>
+        <div class="value">General categories to bring to an advisor: business high-yield/sweep savings for near-term float, money-market or short-term treasuries for reserves held longer. No specific product or return is recommended here.</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Owner</div>
+        <div class="value mono">[ CPA / tax attorney — TBD ]</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Status</div>
+        <div class="value mono">Open — not scheduled</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">24</span><h2>Legal / Compliance Policy Page</h2></div>
+    <p class="sec-dek">Every compliance commitment already made in this map, gathered into one page a customer can find — the substance is defined above; the binding legal language still needs an attorney.</p>
+    <div class="ledger-wrap">
+      <table class="ledger">
+        <thead>
+          <tr><th>Policy</th><th>Substance already defined in</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Privacy Policy</td><td>Sections 09, 28 — data controls, heritage-note handling</td><td>Substance mapped, legal language pending</td></tr>
+          <tr><td>Terms of Service</td><td>Sections 06, 21 — registry rules, artist licensing</td><td>Substance mapped, legal language pending</td></tr>
+          <tr><td>Returns &amp; Refunds</td><td>Sections 04, 08 — card vs. crypto refund treatment</td><td>Substance mapped, legal language pending</td></tr>
+          <tr><td>Shipping &amp; Customs</td><td>Section 07 — duties, landed cost disclosure</td><td>Substance mapped, legal language pending</td></tr>
+          <tr><td>Payment &amp; Crypto Disclosure</td><td>Section 04 — PCI scope, AML/KYC, tax treatment</td><td>Substance mapped, legal language pending</td></tr>
+          <tr><td>Cookie / Consent Notice</td><td class="mono">not yet specified anywhere in this map</td><td>Gap — needs scoping</td></tr>
+          <tr><td>Accessibility Statement</td><td class="mono">not yet specified anywhere in this map</td><td>Gap — needs scoping</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Placement</div>
+        <div class="value">Linked from the homepage footer (Section&nbsp;10); each policy gets its own sub-page, not one long scroll</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Version history</div>
+        <div class="value">Every material change is dated and summarized — a customer can see what changed, not just the current text</div>
+      </div>
+    </div>
+
+    <div class="missing" style="margin-top:1.5rem;">
+      <h3>Not legal advice</h3>
+      <ul>
+        <li>This page organizes <b>where</b> each policy's substance already lives in this map — it is not the policy itself.</li>
+        <li>Binding legal language, jurisdiction-specific requirements (state privacy law, international consumer protection, crypto money-transmission rules), and final review belong to a licensed attorney — the same boundary drawn for Section&nbsp;23's tax and entity questions, now applied to the customer-facing policies built on top of them.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">25</span><h2>Content Moderation Policy</h2></div>
+    <p class="sec-dek">Every place a customer, guest, or artist can put content on the site — and the review each one gets before it's visible to anyone else.</p>
+    <div class="ledger-wrap">
+      <table class="ledger">
+        <thead>
+          <tr><th>Surface</th><th>Review point</th><th>Timing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Product reviews</td><td>Automated filter first pass, human review on flags — Section&nbsp;13</td><td>Post-publish, flag-based</td></tr>
+          <tr><td>Registry names &amp; gift notes</td><td>Screened for harassment, spam, and contact info — Section&nbsp;06</td><td>Post-publish, flag-based</td></tr>
+          <tr><td>Artist portfolio submissions</td><td>Prohibited-content screen, before the curatorial "does this fit" review — Section&nbsp;21</td><td>Pre-publish</td></tr>
+          <tr><td>Birth-story historical facts</td><td>Tone-filtered so a baby gift never surfaces a tragedy tied to the date — Section&nbsp;28</td><td>Pre-publish</td></tr>
+          <tr><td>Vendor listings</td><td>Stage&nbsp;1 vetting at intake, ongoing spot review after launch — Sections&nbsp;01, 16</td><td>Pre- and post-publish</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Standards</div>
+        <div class="value">Hate speech, harassment, spam, illegal goods, and IP infringement are prohibited across every surface above — one standard, not a different bar per feature</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Appeal process</div>
+        <div class="value">A rejected review, submission, or listing gets a stated appeal path through Support (Section&nbsp;08) — never a silent removal with no recourse</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Legal escalation</div>
+        <div class="value">Content involving threats or clearly illegal material routes straight to the policy owner named in Section&nbsp;24, bypassing the standard moderation queue</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Consistency check</div>
+        <div class="value">This section exists so tone-filtering, review moderation, and vendor vetting are governed by one policy — not five one-off notes scattered across the map</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">26</span><h2>Fraud Detection Policy</h2></div>
+    <p class="sec-dek">Where a transaction gets a second look before it ships — card, crypto, account, and vendor signals in one policy, not scattered across the features that happen to touch them.</p>
+    <div class="ledger-wrap">
+      <table class="ledger">
+        <thead>
+          <tr><th>Signal</th><th>Checked at</th><th>Response</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AVS/CVV mismatch</td><td>Checkout — Section 05</td><td>Step up to 3-D Secure, or decline</td></tr>
+          <tr><td>High-value cart, first-time customer</td><td>Checkout — Section 05</td><td>3-D Secure step-up regardless of AVS/CVV result</td></tr>
+          <tr><td>Velocity — same card/device, short window</td><td>Checkout — Section 05</td><td>Held for manual review before fulfillment</td></tr>
+          <tr><td>Crypto underpayment/overpayment</td><td>Payment attempt — Section 15</td><td>Reconciled per Section 04's refund policy — not treated as fraud by default</td></tr>
+          <tr><td>New device or location login</td><td>Account — Section 09</td><td>Step-up verification, session flagged</td></tr>
+          <tr><td>Registry ship-to mismatch on a high-value item</td><td>Registry checkout — Section 06</td><td>Held for manual review, same as a velocity flag</td></tr>
+          <tr><td>Vendor application red flags</td><td>Stage 1 vetting — Section 01</td><td>Application held, escalated to manual vetting</td></tr>
+          <tr><td>Review-boosting pattern</td><td>Content moderation — Section 25</td><td>Reviews suppressed pending investigation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Response tiers</div>
+        <div class="value">Three tiers, not one blunt block/allow: frictionless step-up verification, a manual hold that pauses fulfillment, and an outright decline — matched to how confident the signal actually is</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">False-positive cost</div>
+        <div class="value">A wrongly held legitimate order is a real cost too — the tiers exist specifically so an ambiguous signal doesn't default to a hard decline</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Confirmed fraud handling</div>
+        <div class="value">Chargeback response and dispute-evidence assembly route through Support (Section&nbsp;08); a law-enforcement referral for serious cases routes through Legal (Section&nbsp;24)</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Promo abuse</div>
+        <div class="value">Given its own policy in Section&nbsp;27 rather than folded in here — enough distinct patterns (stacking, referral abuse, leaked codes) to need its own table</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">27</span><h2>Promo / Discount Abuse Policy</h2></div>
+    <p class="sec-dek">The gap flagged in Section&nbsp;26 — closed, not left open.</p>
+    <div class="ledger-wrap">
+      <table class="ledger">
+        <thead>
+          <tr><th>Abuse pattern</th><th>Detection point</th><th>Response</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Repeat redemption on a single-use code</td><td>Checkout — Section 05, tied to account/email — Section 09</td><td>Second redemption blocked at checkout</td></tr>
+          <tr><td>New-customer code reused via a fresh account</td><td>Account creation — Section 09, plus fraud signals — Section 26</td><td>Account flagged, code voided, order held</td></tr>
+          <tr><td>Code stacking beyond policy</td><td>Checkout — Section 05</td><td>Only one promo code applies per order; wholesale pricing (Section&nbsp;18) never stacks with a consumer code</td></tr>
+          <tr><td>Referral self-abuse (a second account referring itself)</td><td>Account — Section 09</td><td>Referral credit withheld pending a shared-address/device check</td></tr>
+          <tr><td>Code leaked outside its intended segment</td><td>Redemption volume monitored against expected segment size</td><td>Code capped or retired early; a replacement goes to the intended segment</td></tr>
+          <tr><td>Bot/scripted mass redemption</td><td>Checkout velocity — Sections&nbsp;05, 26</td><td>Per-code redemption rate limit, step-up per Section&nbsp;26's tiers, not a blanket block</td></tr>
+          <tr><td>Buy-return-rebuy loop to double-dip a promo</td><td>Returns — Section 08</td><td>Promo value clawed back on the refund, not reissued</td></tr>
+          <tr><td>Registry-funneled gift discount abuse</td><td>Registry — Section 06</td><td>Discount tied to the order's shipping address, not the list owner's account alone</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="spec-grid" style="margin-top:1.5rem;">
+      <div class="spec-cell">
+        <div class="label">Stacking rule</div>
+        <div class="value">One promo code per order — stated explicitly here, not left for checkout logic to improvise case by case</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Caps &amp; expiration</div>
+        <div class="value">Every code gets a redemption cap and expiration set at creation — added upfront, not bolted on after abuse is already spotted</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Enforcement tiers</div>
+        <div class="value">Mirrors Section&nbsp;26: void or flag before defaulting to a full account ban — a shared household or an honest mistake shouldn't read as fraud</div>
+      </div>
+      <div class="spec-cell">
+        <div class="label">Ownership</div>
+        <div class="value">Marketing sets promo policy; the same fraud tooling from Section&nbsp;26 enforces it — one detection surface, not a second system duplicating the first</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">28</span><h2>Vertical Case Study — First Gifts</h2></div>
+    <p class="sec-dek">Applying the map to a real segment: gifts for a new baby — nieces, nephews, first arrivals.</p>
+    <div class="case">
+      <span class="case-tag">Segment: Gift-givers, occasion-driven</span>
+      <h3>The baby-gift shelf</h3>
+      <p>This segment buys once per relationship-event, cares more about presentation and sentiment than repeat convenience, and is highly receptive to personalization — which is where it earns two features general catalog items don't need.</p>
+
+      <div class="feature-pair">
+        <div class="feature">
+          <h4>Birth-Story Keepsake</h4>
+          <p>Not a literal novel — a short personalized narrative card or booklet generated from the date of birth: day of the week, birthstone, zodiac sign, that week's #1 song, moon phase. Printed insert or digital PDF bundled with the gift.</p>
+          <div class="example-card">
+            Input: <span class="mono">child's name + DOB + parent names + grandparent names (maternal &amp; paternal, optional) + heritage note (optional)</span> → Output: <span class="mono">1-page keepsake, print or PDF</span><br>
+            <span class="mono">Real personalized-book services exist at full-length scale — a one-page keepsake is the realistic version of "a novel about the date of birth."</span>
+          </div>
+        </div>
+        <div class="feature">
+          <h4>Family Tree Page</h4>
+          <p>A dedicated page bundled with the keepsake — one tree per gift. Every family member entered (child, parents, grandparents) renders as its own node with its own birth pertinents, not folded into the one-page narrative.</p>
+          <div class="example-card">
+            Per node: <span class="mono">name · relation · birth date · birth time (optional) · birth city, state/region, country</span><br>
+            <span class="mono">A node with missing data just shows what's known — no placeholder text, no forced entry</span>
+          </div>
+        </div>
+        <div class="feature">
+          <h4>Saved / Shared Lists</h4>
+          <p>The general Section&nbsp;06 registry, applied here as "Baby Jordan's List" — shareable by link so relatives can reserve gifts without duplicating each other.</p>
+          <div class="example-card">
+            No baby-specific logic here — same list infrastructure a wedding or birthday registry would use
+          </div>
+        </div>
+      </div>
+
+      <h4 style="margin-top:1.8rem; font-family:'Public Sans', sans-serif; font-weight:700; font-size:0.98rem;">Birth-story data sources</h4>
+      <div class="ledger-wrap" style="margin-top:0.7rem;">
+        <table class="ledger">
+          <thead>
+            <tr><th>Data point</th><th>Source</th><th>Type</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Parent names (mother &amp; father)</td><td>Customer-provided at order</td><td>Internal</td><td>Used directly in the narrative text — no lookup needed</td></tr>
+            <tr><td>Grandparent names (maternal &amp; paternal)</td><td>Customer-provided, optional</td><td>Internal</td><td>Extends the lineage line in the narrative; skipped cleanly if left blank on either side</td></tr>
+            <tr><td>Birth location &amp; time (per person)</td><td>Customer-provided, optional per person</td><td>Internal</td><td>City, state/region, country, and time — populates each node on the Family Tree page; the one-page keepsake only needs DOB, this is additive for the tree</td></tr>
+            <tr><td>Heritage note</td><td>Customer-provided, free text</td><td>Internal, opt-in</td><td>Self-described per side of the family (maternal / paternal can differ) — selects which naming traditions/folklore to surface, not a demographic label</td></tr>
+            <tr><td>Day of week born</td><td>Calendar algorithm</td><td>Internal</td><td>Computed from DOB, no dependency</td></tr>
+            <tr><td>Birthstone</td><td>Static lookup by birth month</td><td>Internal</td><td>Fixed table, no dependency</td></tr>
+            <tr><td>Zodiac sign</td><td>Static date-range lookup</td><td>Internal</td><td>Fixed table, no dependency</td></tr>
+            <tr><td>Chinese zodiac year</td><td>12-year cycle lookup</td><td>Internal</td><td>Optional field</td></tr>
+            <tr><td>Moon phase that night</td><td>Astronomical calculation</td><td>Internal</td><td>Computable offline for any date</td></tr>
+            <tr><td>#1 song that week</td><td>Licensed chart archive (e.g. Billboard Hot 100 data provider)</td><td>External, licensed</td><td>Historical weeks never change — cache permanently per week</td></tr>
+            <tr><td>#1 movie / box office</td><td>Licensed box-office archive</td><td>External, licensed</td><td>Cache permanently per week</td></tr>
+            <tr><td>Notable event that day</td><td>Curated "on this day" dataset</td><td>External, moderated</td><td>Tone-filtered — exclude tragedies from a birth gift</td></tr>
+            <tr><td>Weather on day of birth</td><td>Historical weather API</td><td>External, optional</td><td>Only if the customer supplies a birth location</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="missing" style="margin-top:1.2rem;">
+        <h3>Handling the heritage field</h3>
+        <ul>
+          <li><b>Self-described, not classified</b> — a free-text field the parent fills in their own words, not a race/ethnicity checkbox. It doesn't reduce a family to a fixed category, and it's what actually drives usable content (a naming tradition, a language note) — a demographic label alone gives the generator nothing to work with.</li>
+          <li><b>Optional and separately consented</b> — never required to place the order or generate the keepsake; without it, the piece just falls back to the date-only facts. In most jurisdictions race/ethnicity data counts as a "special category," so treat even a self-described heritage note with its own opt-in, not bundled into general order consent.</li>
+          <li><b>Storage &amp; scope</b> — kept apart from ordinary order data with restricted access, deletable on request, and used for nothing beyond selecting content for this one keepsake — never profiling, targeting, or analytics segmentation.</li>
+        </ul>
+      </div>
+
+      <div class="missing" style="margin-top:1.2rem;">
+        <h3>Licensing &amp; fallback</h3>
+        <ul>
+          <li><b>Chart and box-office data need a licensed provider</b> — scraping Billboard or similar for commercial reuse isn't a safe long-term source; budget for a data-license or API subscription.</li>
+          <li><b>Non-blocking generation</b> — if an external source is down at order time, ship the keepsake with the internally-computed facts (day, birthstone, zodiac, moon phase) and queue the chart/event facts as a follow-up digital update, rather than delaying fulfillment.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Product — a generic onboarding template. Swap the hub, the vertical, and the market axes per brand; the pipeline and spec sheets stay fixed.
+  </footer>
+
+</div>
